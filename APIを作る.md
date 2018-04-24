@@ -136,3 +136,53 @@ GETをしてみる
 ex.` curl -X POST http://127.0.0.1:8001/api/task/ -d '{"title": "aaa"}'`
 
 
+# おまけ 検索APIを作ってみる
+## serializer
+
+```
+class TaskSearchSerializer(serializers.Serializer):
+    keyword = serializers.CharField()
+
+    def validate_keyword(self, keyword):
+        if 'fuck' in keyword:
+            raise serializers.ValidationError('不適切なキーワードを含んでいます')
+        return keyword
+```
+
+## view
+```
+from rest_framework.views import APIView
+from rest_framework.response import Response
+from .serializer import TaskSerializer, TaskSearchSerializer
+
+
+class TaskSearchView(APIView):
+    http_method_names = ['get']
+
+    def get(self, request):
+        serializer = TaskSearchSerializer(data=request.GET)
+        serializer.is_valid(raise_exception=True)
+
+        keyword = serializer.validated_data['keyword']
+        tasks = list(Task.objects.filter(name__contains=keyword).values())
+        return Response(status=200, data=tasks)
+```
+
+## urls
+api/urls.py
+
+```
+urlpatterns = [
+    url(r'search/task', TaskSearchView.as_view(), name='search'),
+    url(r'', include(router.urls))
+]
+```
+
+myTodo/urls.py
+```
+urlpatterns = [
+    url(r'^admin/', admin.site.urls),
+    url(r'^api/', include('api.urls')),
+    url(r'', include('task.urls')),
+]
+```
