@@ -56,7 +56,7 @@ INSTALLED_APPS = [
 ## api アプリケーションの作成
 apiというアプリケーションを作りましょう。
 - myTodoの下に`api`というディレクトリを作成
-- api/__init__.py作成
+- api/　__init__　.py作成
 - INSTALLED_APPSに`api`追加
 
 ## serializer
