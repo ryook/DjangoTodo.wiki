@@ -139,6 +139,8 @@ ex.` curl -X POST http://127.0.0.1:8001/api/task/ -d '{"title": "aaa"}'`
 # おまけ 検索APIを作ってみる
 ## serializer
 
+api/serializer.py　に追加
+
 ```
 class TaskSearchSerializer(serializers.Serializer):
     keyword = serializers.CharField()
@@ -150,6 +152,8 @@ class TaskSearchSerializer(serializers.Serializer):
 ```
 
 ## view
+api/views.pyに追加
+
 ```
 from rest_framework.views import APIView
 from rest_framework.response import Response
@@ -169,7 +173,7 @@ class TaskSearchView(APIView):
 ```
 
 ## urls
-api/urls.py
+api/urls.pyを変更
 
 ```
 urlpatterns = [
@@ -178,7 +182,7 @@ urlpatterns = [
 ]
 ```
 
-myTodo/urls.py
+myTodo/urls.pyを変更
 ```
 urlpatterns = [
     url(r'^admin/', admin.site.urls),
