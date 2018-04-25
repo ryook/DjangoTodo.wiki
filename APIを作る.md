@@ -190,3 +190,6 @@ urlpatterns = [
     url(r'', include('task.urls')),
 ]
 ```
+
+## 確認
+`http://127.0.0.1:8000/api/search/task/?keyword=<string>`
