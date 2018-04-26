@@ -58,3 +58,55 @@ class App extends React.Component {
 
 ReactDOM.render(<App/>, document.querySelector('#app'));
 ```
+
+Reactではこのようにコンポーネントに状態をもたせることができます。
+ただここにhtmlを書いていくのはメンテもしずらいし、機能が違うものはコンポーネントに分けたいです。
+なのでtaskListを管理するコンポーネントを作成して、そのコンポーネントをここで呼びましょう。
+
+list-component.jsを作って以下のようにしましょう。
+きれいに並べて、横にボタンもつけたいのでここではテーブルレイアウトを採用しました。
+
+```
+import React from 'react';
+import {TaskComponent} from "./task-component";
+
+export class ListComponent extends React.Component {
+
+    render() {
+        const todos = this.props.todos.map( todo =>
+            <TaskComponent key={todo.id} {...todo}/>
+        );
+
+        return (
+            <table>
+                <tbody>
+                    {todos}
+                </tbody>
+            </table>
+        );
+
+    }
+
+}
+```
+
+さらに、このコンポーネントはtaskが複数あるリストなのでtaskだけのコンポーネントに切り出すこともできます。
+タスクコンポーネントも作成してみましょう。
+
+```
+import React from 'react';
+
+export class TaskComponent extends React.Component {
+
+    render() {
+        return(
+            <tr className="task" key={this.props.id}>
+                    <td>{this.props.name}</td>
+                    <td><button>完了</button></td>
+            </tr>
+
+        )
+    }
+}
+```
+
