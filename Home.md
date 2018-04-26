@@ -34,3 +34,11 @@ APIを作ったので、最後にこのAPIを使ったシングルページア�
 2. [[reactのインストール]]
 3. [[SPA 一覧リストの作成]]
 4. [[SPA 削除機能を作る]]
+5. [[SPA タスク作成のフォームを追加する]]
+
+
+reactのチュートリアルがやりたいなら
+英語: https://reactjs.org/tutorial/tutorial.html
+日本語: https://mae.chab.in/archives/2943
+
+チュートリアルで使うcodepen (https://codepen.io/ericnakagawa/pen/vXpjwZ?editors=0010)
