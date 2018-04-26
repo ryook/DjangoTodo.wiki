@@ -20,6 +20,12 @@ class App extends React.Component {
 
 ReactDOM.render(<App/>, document.querySelector('#app'));
 ```
+import 〇〇 from 'ファイル名など'：別のファイルで指定した〇〇（クラス名や変数）を使う
+
+renderメソッドは、何をレンダリングしたいかの記述要素を返します
+renderメソッドが返しているのは軽量な記述要素であるReact elementでJSXと呼ばれる特別な構文を使っています。JSXで<div />と書いた構文は、ビルド時にReact.createElement(‘div’)というReact elementに変換されます
+
+ReactDOM.Render()でHTMLのidのある場所にコンポーネントを挿入します。今回は、public/index.html にある<div id="root"></div>にAppコンポーネントを挿入しています。
 
 次にデータをもたせてみましょう
 
@@ -60,7 +66,11 @@ ReactDOM.render(<App/>, document.querySelector('#app'));
 ```
 
 Reactではこのようにコンポーネントに状態をもたせることができます。
-ただここにhtmlを書いていくのはメンテもしずらいし、機能が違うものはコンポーネントに分けたいです。
+constructorでは初期値を設定します。super()はComponentを継承するため必須です。
+this.stateはこのクラスのstateを示しています。今回はtodosという配列に各キーとバリューを設定しておきます。
+
+class 〇〇 extends Component{}でコンポーネントと呼ばれるクラスを作成します。
+ただここに記述もしていくのはメンテもしずらいし、機能が違うものはコンポーネントに分けたいです。
 なのでtaskListを管理するコンポーネントを作成して、そのコンポーネントをここで呼びましょう。
 
 list-component.jsを作って以下のようにしましょう。
@@ -89,6 +99,11 @@ export class ListComponent extends React.Component {
 
 }
 ```
+
+親コンポーネントから渡されたものはthis.propsを使って受け取ることができます。
+子コンポーネントに同じ形式の配列を渡す時は、それらを区別するための重複しないkeyを設定する必要があるため、今回はtodo.idをkeyに指定します。
+{...todo}はtodoに入っている要素を全て引き継ぐ、と言う意味です。
+returnでの配列の入ったtodosを返すことで、Todoコンポーネントでpropsとして受け取ることができます。{}で変数展開ができます。
 
 さらに、このコンポーネントはtaskが複数あるリストなのでtaskだけのコンポーネントに切り出すこともできます。
 タスクコンポーネントも作成してみましょう。
@@ -139,6 +154,9 @@ constructor() {
 ```
 
 APIにリクエストを送ってレスポンスを受け取ったらstateを更新します。
+今回はfetchメソッドの.then()を使うことで順に処理をしていくことができます。
+
+
 ```
 fetchTask(){
         fetch('/api/task/')
@@ -151,7 +169,8 @@ fetchTask(){
     };
 ```
 
-このメソッドがコンポーネント生成時に呼ばれるように設定します
+componentDidMount()はcomponentがDOMに追加された後で自動的に呼ばれます。
+
 ```
 componentDidMount() {
     this.fetchTask();
