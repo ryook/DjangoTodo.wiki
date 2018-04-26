@@ -110,3 +110,17 @@ export class TaskComponent extends React.Component {
 }
 ```
 
+コンポーネントを２つ作ったら、main.jsも更新しましょう。
+
+さっき作ったListComponentをimportして、
+```
+import {ListComponent} from "./list-component";
+```
+
+<li>でやっていたところを以下のようにコンポーネントで置き換えましょう
+```
+<ListComponent todos={this.state.todos} />
+```
+
+うまくいっていればこういう画面になるはず
+<img width="376" alt="2018-04-26 12 57 15" src="https://user-images.githubusercontent.com/2770046/39285125-b3e8df90-4951-11e8-9cd7-ea5973cc4d5a.png">
