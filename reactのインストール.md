@@ -1,4 +1,6 @@
 # reactに必要なライブラリのインストール
+myTodo/frontendで実行
+
 ```
 npm install -D webpack webpack-cli babel-core babel-loader babel-preset-env babel-preset-react
 npm install -S react react-dom
