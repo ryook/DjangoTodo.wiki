@@ -118,6 +118,7 @@ import {ListComponent} from "./list-component";
 ```
 
 <li>でやっていたところを以下のようにコンポーネントで置き換えましょう
+
 ```
 <ListComponent todos={this.state.todos} />
 ```
