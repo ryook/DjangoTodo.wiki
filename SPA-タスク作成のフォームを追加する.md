@@ -12,7 +12,7 @@
 - `<form onSubmit={this.props.handleSubmit}>`のようにsubmit時に発火するようにしましょう
 - 関数handleSubmit(e)と定義した場合、e.target.(name属性).valueでフォームの中身を取り出すことができます
 
-# 答え
-#4 
+# 実装例
+https://github.com/ryook/DjangoTodo/pull/4
 
 次　[[SPA　追加課題]]
