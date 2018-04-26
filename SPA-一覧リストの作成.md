@@ -125,3 +125,36 @@ import {ListComponent} from "./list-component";
 
 うまくいっていればこういう画面になるはず
 <img width="376" alt="2018-04-26 12 57 15" src="https://user-images.githubusercontent.com/2770046/39285125-b3e8df90-4951-11e8-9cd7-ea5973cc4d5a.png">
+
+今のところただのモックデータなので、非同期で前回作成したAPIを叩いてデータを取得してみましょう。
+
+まず、モックデータを削除してstateに空のtodosを作りましょう
+```
+constructor() {
+        super();
+        this.state = {
+            todos: []
+        }
+    }
+```
+
+APIにリクエストを送ってレスポンスを受け取ったらstateを更新します。
+```
+fetchTask(){
+        fetch('/api/task/')
+            .then(res => res.json())
+            .then(data => {
+                this.state.todos = data
+                this.setState({todos: this.state.todos})
+            })
+            .catch(error => console.log(error));
+    };
+```
+
+このメソッドがコンポーネント生成時に呼ばれるように設定します
+```
+componentDidMount() {
+    this.fetchTask();
+}
+```
+自分が登録したデータが表示されているか確認しましょう。
