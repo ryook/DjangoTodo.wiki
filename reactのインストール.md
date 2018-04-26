@@ -104,3 +104,8 @@ export class SubComponent extends React.Component {
 
 # build
 準備ができたら再度buil後、runserverして確認しましょう
+
+# 次の準備
+次からはどんどんjsファイルを編集していきます。編集するたびに`npm run build`するのは手間なのでスクリプトの設定をしておきましょう。
+
+package.jsonのscriptsに`"watch": "webpack --watch"`
