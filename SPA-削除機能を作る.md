@@ -23,7 +23,8 @@ deleteTask(id) {
 ```
 
 実際にこの関数を実行してほしいのはTaskComponentのボタンをクリックした時なので、この関数を子のコンポーネントに渡していきます。
-まずはListComponentにdeleteTaskという名前で渡します。
+まずはListComponentにdeleteTaskという名前で渡します。`deleteTask={this.deleteTask.bind(this)`とすることで子コンポーネントで
+deleteTaskが使えるようになります。`this.handleSubmit(this)`とすると、このthisは呼び出された先(この場合はFormコンポーネント)にになる。`.bind(this)`をつけることで、thisをこのコンポーネントに束縛できます。
 
 ```
 <ListComponent todos={this.state.todos} deleteTask={this.deleteTask.bind(this)}/>
@@ -40,3 +41,5 @@ deleteTask(id) {
 ```
 <button onClick={(e) => this.props.deleteTask(this.props.id)}>完了</button>
 ```
+
+　[[SPA タスク作成のフォームを追加する]]
