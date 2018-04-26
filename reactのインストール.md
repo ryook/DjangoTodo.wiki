@@ -71,7 +71,7 @@ ReactDOM.render(<App/>, document.querySelector('#app'));
 
 ```
 
-sub-components.js
+sub-component.js
 ```
 import React from 'react';
 
